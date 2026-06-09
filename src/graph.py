@@ -5,9 +5,9 @@ from template import html
 import matplotlib.pyplot as plt
 
 def application(environ, start_response):
-    if environ['PATH_INFO'] == '/img/graph.png':
+    if environ['PATH_INFO'] == '/src/img/graph.png':
         try:
-            with open('img/graph.png', 'rb') as f:
+            with open('src/img/graph.png', 'rb') as f:
                 response_body = f.read()
         except:
             response_body = b''
@@ -29,7 +29,7 @@ def application(environ, start_response):
                 fig = plt.figure()
                 graph = plt.plot(x, y)
                 plt.grid()
-                fig.savefig('img/graph.png')
+                fig.savefig('src/img/graph.png')
             except Exception as e:
                 print(f"Graph generation error: {e}")
         response_body = html
@@ -38,3 +38,4 @@ def application(environ, start_response):
             ('Content-Length', str(len(response_body)))
         ])
         return [response_body]
+# Refactored graph.py
